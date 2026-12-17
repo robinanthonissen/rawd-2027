@@ -17,7 +17,7 @@ function rawd_block_category( $categories, $post ) {
 		)
 	);
 }
-add_filter( 'block_categories', 'rawd_block_category', 10, 2);
+add_filter( 'block_categories_all', 'rawd_block_category', 10, 2);
 
 //add_filter( 'use_block_editor_for_post', 'rawd_disable_gutenberg_project', 10, 2 );
 function rawd_disable_gutenberg_project( $use_block_editor, $post ) {
@@ -30,135 +30,60 @@ function rawd_disable_gutenberg_project( $use_block_editor, $post ) {
 add_action( 'acf/init', 'my_acf_init' );
 function my_acf_init() {
 
-	if ( ! function_exists( 'acf_register_block' ) ) {
+	if ( ! function_exists( 'acf_register_block_type' ) ) {
 		return;
 	}
-	  
-	  // Hero
-	acf_register_block( array(
-		'name'            => 'hero',
-		'title'           => __( 'Hero', 'rawd' ),
-		'description'     => __( 'Hero', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'hero', 'header' ),
-	));
 
-	acf_register_block( array(
-		'name'            => 'contact',
-		'title'           => __( 'Contact', 'rawd' ),
-		'description'     => __( 'Contact', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'contact', 'form' ),
-	));
+	// name => [ title, icon, keywords ]
+	$blocks = array(
+		// RAWD 2027 blocks
+		'page-hero'     => array( 'Pagina-hero', 'cover-image', array( 'hero', 'titel', 'intro' ) ),
+		'featured-work' => array( 'Uitgelicht project', 'format-gallery', array( 'werk', 'project', 'realisatie', 'case' ) ),
+		'services'      => array( 'Diensten-kaarten', 'grid-view', array( 'diensten', 'kaarten', 'cards' ) ),
+		'approach'      => array( 'Aanpak (foto + punten)', 'id-alt', array( 'aanpak', 'over', 'waarden' ) ),
+		'feature-rows'  => array( 'Beeld + tekst rijen', 'align-pull-left', array( 'rijen', 'diensten', 'referenties' ) ),
+		'checklist'     => array( 'Inbegrepen-lijst', 'yes-alt', array( 'pakket', 'inbegrepen', 'lijst' ) ),
+		'features'      => array( 'Kenmerken (kolommen)', 'columns', array( 'waarom', 'kenmerken', 'usp' ) ),
+		'process'       => array( 'Stappenplan', 'editor-ol', array( 'stappen', 'proces', 'aanpak' ) ),
+		'projects'      => array( 'Projectenraster', 'screenoptions', array( 'projecten', 'referenties', 'grid' ) ),
+		'clients'       => array( "Klantenlogo's", 'awards', array( 'klanten', 'logos', 'vertrouwen' ) ),
+		'image-text'    => array( 'Afbeelding + tekst', 'align-left', array( 'image', 'text', 'afbeelding' ) ),
+		'contact'       => array( 'Contact (formulier)', 'email', array( 'contact', 'form', 'formulier' ) ),
+		'editor'        => array( 'Tekst (editor)', 'editor-paragraph', array( 'content', 'editor', 'text', 'privacy' ) ),
+		// Starter blocks
+		'hero'          => array( 'Hero (starter)', 'welcome-widgets-menus', array( 'hero', 'header' ) ),
+		'cards'         => array( 'Cards (starter)', 'welcome-widgets-menus', array( 'cards', 'items' ) ),
+		'cta'           => array( 'CTA (starter)', 'welcome-widgets-menus', array( 'cta', 'action' ) ),
+	);
 
-	acf_register_block( array(
-		'name'            => 'cards',
-		'title'           => __( 'Cards', 'rawd' ),
-		'description'     => __( 'Cards', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'cards', 'items' ),
-	));
-	
-	/*acf_register_block( array(
-		'name'            => 'images-grid',
-		'title'           => __( 'Images Grid', 'rawd' ),
-		'description'     => __( 'Images Grid', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'images', 'grid' ),
-	));*/
-
-	acf_register_block( array(
-		'name'            => 'editor',
-		'title'           => __( 'Editor', 'rawd' ),
-		'description'     => __( 'Editor', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'content', 'editor', 'text' ),
-	));
-
-	acf_register_block( array(
-		'name'            => 'image-text',
-		'title'           => __( 'Image Text', 'rawd' ),
-		'description'     => __( 'Image Text', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'image', 'text' ),
-	));
-
-	/*acf_register_block( array(
-		'name'            => 'news-slider',
-		'title'           => __( 'News Slider', 'rawd' ),
-		'description'     => __( 'News Slider', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'news', 'slider' ),
-	));*/
-
-	acf_register_block( array(
-		'name'            => 'cta',
-		'title'           => __( 'CTA', 'rawd' ),
-		'description'     => __( 'CTA', 'rawd' ),
-		'render_callback' => 'block_render_callback',
-		'category'        => 'rawd-blocks',
-		'icon'            => 'welcome-widgets-menus',
-		'mode' 			  => 'auto',
-		'supports'	      => array(
-			'align'		      => false
-		),
-		'keywords'        => array( 'cta', 'action' ),
-	));
-
-}  
+	foreach ( $blocks as $name => $block ) {
+		acf_register_block_type( array(
+			'name'            => $name,
+			'title'           => $block[0],
+			'description'     => $block[0],
+			'render_callback' => 'block_render_callback',
+			'category'        => 'rawd-blocks',
+			'icon'            => $block[1],
+			'mode'            => 'auto',
+			'supports'        => array(
+				'align'  => false,
+				'anchor' => true,
+				'jsx'    => false,
+			),
+			'keywords'        => $block[2],
+		) );
+	}
+}
 
 function block_render_callback( $block, $content = '', $is_preview = false ) {
 	//$parent = Timber::query_post(get_queried_object_id());
 	$context = Timber::context();
-	$context['post'] = new Timber\Post();
+	$context['post'] = Timber::get_post();
 	$context['block'] = $block;
 	$context['fields'] = get_fields();
 	//$content['parent'] = $parent;
 	$context['is_preview'] = $is_preview;
 	$slug = str_replace('acf/', '', $block['name']);
-	error_log($slug);
 	Timber::render( "views/blocks/block-{$slug}.twig", $context );
 }
 

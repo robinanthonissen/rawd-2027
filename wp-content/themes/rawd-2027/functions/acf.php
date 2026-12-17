@@ -3,7 +3,10 @@
  * ACF Options pages
  */
 
-if ( function_exists('acf_add_options_page') ) {
+add_action( 'acf/init', function () {
+	if ( ! function_exists('acf_add_options_page') ) {
+		return;
+	}
 	acf_add_options_page(array(
 		'page_title' 	=> 'Website',
 		'menu_title'	=> 'Website',
@@ -11,7 +14,7 @@ if ( function_exists('acf_add_options_page') ) {
 		'capability'	=> 'edit_posts',
 		'redirect'		=> false
 	));
-}
+} );
 
 /**
  * Set default ACF values

@@ -54,6 +54,45 @@
             "endpoint": 0
         },
         {
+            "type": "textarea",
+            "name": "footer_title",
+            "label": "Standaardtitel contactblok onderaan",
+            "rows": 2,
+            "new_lines": "",
+            "default_value": "Laten we kennismaken, *bij een koffie*.",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_ad6be3cffb55b",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "page_link",
+            "name": "contact_page",
+            "label": "Contactpagina (knop \"Stuur een bericht\" op mobiel)",
+            "post_type": [
+                "page"
+            ],
+            "allow_null": 1,
+            "allow_archives": 0,
+            "multiple": 0,
+            "key": "field_eca5fc9bc1c8e",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
             "key": "field_632b72602f826",
             "label": "Menu",
             "name": "",
@@ -250,6 +289,22 @@
             "prepend": "",
             "append": "",
             "maxlength": ""
+        },
+        {
+            "type": "text",
+            "name": "contact_person",
+            "label": "Contactpersoon (bij telefoon)",
+            "default_value": "Robin",
+            "key": "field_f00b8922e9cbf",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
         },
         {
             "key": "field_6320d48a9d299",
@@ -450,6 +505,94 @@
             "max_height": "",
             "max_size": "",
             "mime_types": ""
+        },
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Klantenlogo's",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_b6d1f938efdad",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "client_logos",
+            "label": "Klantenlogo's",
+            "sub_fields": [
+                {
+                    "type": "image",
+                    "name": "logo",
+                    "label": "Logo (wit/grijs op transparant)",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_9dc94891f56e3",
+                    "instructions": "",
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "name",
+                    "label": "Naam",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "35",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_73891101a26be",
+                    "instructions": "",
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "number",
+                    "name": "height",
+                    "label": "Hoogte op desktop (px)",
+                    "default_value": 44,
+                    "instructions": "Logo's optisch even groot maken.",
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_8470b890882ac",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                }
+            ],
+            "layout": "table",
+            "button_label": "Logo toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_9dc94891f56e3",
+            "key": "field_e2e434f640bb9",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
         }
     ],
     "location": [
@@ -470,5 +613,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683395375
+    "modified": 1797509051
 }

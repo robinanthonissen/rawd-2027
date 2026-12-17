@@ -1,32 +1,22 @@
 {#
 /**
- * Block Name: Image Text Block
- *
+ * Block Name: Afbeelding + tekst
  */
 #}
-<section id="{{ block.anchor ? block.anchor : 'block-image-text-' ~ block.id }}" class="b-image-text">
-        <div class="b-image-text__inner py-30 py-md-40 py-lg-50 py-xl-60 {{ fields.background_color }}">
-            {% if not fields.full_width %}<div class="container">{% endif %}
-                <div class="row">
-                    <div class="col-12 col-md-6 b-image-text__image {% if fields.reverse %}order-md-3{% endif %}" data-aos="fade-up">
-                        <picture>
-                            <img class="lazy" {% if not is_preview %}src=data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== data-{% endif %}src="{{ TimberImage(fields.image).src('img-large') }}" alt="{{ fields.image.title }}">
-                        </picture>
-                    </div>
-                    <div class="col-12 col-md-6 b-image-text__content" data-aos="fade-up">
-                        <div class="b-image-text__content-inner">
-                            <h2>{{ fields.title }}</h2>
-                            {% if fields.text %}
-                                <div class="text-600">{{ fields.text }}</div>
-                            {% endif %}
-                            {% if fields.button and fields.button.url %}
-                                <div class="button-container">
-                                    <a class="btn btn-primary btn-lg" href="{{ fields.button.url }}">{{ fields.button.title }}</a>
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            {% if not fields.full_width %}</div>{% endif %}
-        </div>
+{% set line = fields.line is null ? true : fields.line %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-image-text o-section{% if line %} o-section--line{% endif %}">
+	<div class="o-container b-image-text__inner{% if fields.reverse %} is-reversed{% endif %}">
+		{% if fields.image %}
+			<div class="b-image-text__visual">
+				{{ rawd_img(fields.image, { size: 'img-xlarge', sizes: '(min-width: 1024px) 560px, 100vw' }) }}
+			</div>
+		{% endif %}
+		<div class="b-image-text__body">
+			{% if fields.title %}<h2 class="t-h2">{{ fields.title|rich }}</h2>{% endif %}
+			{% if fields.text %}<p class="t-muted b-image-text__text">{{ fields.text|nl2br }}</p>{% endif %}
+			{% if fields.button and fields.button.url %}
+				<a class="c-link" href="{{ fields.button.url }}" {% if fields.button.target %}target="{{ fields.button.target }}"{% endif %}>{{ fields.button.title }}</a>
+			{% endif %}
+		</div>
+	</div>
 </section>

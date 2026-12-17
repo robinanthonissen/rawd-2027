@@ -1,0 +1,16 @@
+<div class="c-form">
+	<div class="c-form__grid">
+		<label class="c-field">Naam *[text* your-name autocomplete:name]</label>
+		<label class="c-field">E-mail *[email* your-email autocomplete:email]</label>
+	</div>
+	<label class="c-field">Onderwerp[text your-subject]</label>
+	<fieldset class="c-form__topics">
+		<legend class="c-legend">Waarover gaat het?</legend>
+		[checkbox your-topic use_label_element "Webdesign" "Printing" "Iets anders"]
+	</fieldset>
+	<label class="c-field">Uw bericht *[textarea* your-message x5]</label>
+	<div class="c-form__footer">
+		<p class="c-form__note">We gebruiken uw gegevens enkel om uw vraag te beantwoorden. Lees meer in onze <a href="{privacy_url}">privacyverklaring</a>.</p>
+		[submit class:c-btn class:c-btn--solid "Verstuur bericht"]
+	</div>
+</div>

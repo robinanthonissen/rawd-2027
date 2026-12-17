@@ -214,3 +214,29 @@
   font-size: 24px;
   line-height: 32px;
 }
+
+// ----------------------------------------
+//  RAWD 2027 helpers
+// ----------------------------------------
+
+// Gradient filled text (used for accent words)
+@mixin grad-text {
+  background-image: $grad;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;
+}
+
+// 1px gradient border on any shape, the inside stays $fill
+@mixin grad-border($fill: $bg) {
+  border: 1px solid transparent;
+  background: linear-gradient($fill, $fill) padding-box, $grad border-box;
+}
+
+// Thin gradient underline (links)
+@mixin grad-underline($size: 1px) {
+  padding-bottom: 3px;
+  background: $grad left bottom / 100% $size no-repeat;
+}

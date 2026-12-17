@@ -1,0 +1,61 @@
+{#
+/**
+ * Block Name: Beeld + tekst rijen (Diensten, Referenties)
+ */
+#}
+{% set alternate = fields.alternate is null ? true : fields.alternate %}
+{% set title_class = fields.title_size == 'medium' ? 't-h2-sm' : 't-h2' %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-rows">
+	<div class="o-container">
+		{% for row in fields.rows %}
+			{% set reversed = alternate and loop.index is even %}
+			<article {% if row.anchor %}id="{{ row.anchor }}"{% endif %} class="b-rows__row{% if reversed %} is-reversed{% endif %}">
+				<div class="b-rows__media{% if row.image_side %} has-side{% endif %}{% if row.image_mobile %} has-mobile{% endif %}">
+					{{ rawd_img(row.image, { size: 'img-xlarge', sizes: '(min-width: 1280px) 680px, (min-width: 1024px) 55vw, 100vw', class: 'b-rows__img b-rows__img--main' }) }}
+					{% if row.image_side %}
+						{{ rawd_img(row.image_side, { size: 'img-medium', sizes: '(min-width: 1024px) 22vw, 30vw', class: 'b-rows__img b-rows__img--side' }) }}
+					{% endif %}
+					{% if row.image_mobile %}
+						{{ rawd_img(row.image_mobile, { size: 'img-large', sizes: '100vw', class: 'b-rows__img b-rows__img--mobile' }) }}
+					{% endif %}
+				</div>
+				<div class="b-rows__body">
+					{% if row.number or row.tag %}
+						<div class="b-rows__kicker">
+							{% if row.number %}<span class="t-num">{{ row.number }}</span>{% endif %}
+							{% if row.tag %}<span class="c-chip c-chip--caps">{{ row.tag }}</span>{% endif %}
+						</div>
+					{% endif %}
+					<h2 class="{{ title_class }}">{{ row.title|rich }}</h2>
+					{% if row.text %}<p class="t-muted b-rows__text">{{ row.text|nl2br }}</p>{% endif %}
+
+					{% set chips = rawd_lines(row.chips) %}
+					{% if chips %}
+						<ul class="c-chips b-rows__chips">
+							{% for chip in chips %}<li class="c-chip">{{ chip }}</li>{% endfor %}
+						</ul>
+					{% endif %}
+
+					{% if row.meta %}
+						<dl class="b-rows__meta">
+							{% for item in row.meta %}
+								<dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>
+							{% endfor %}
+						</dl>
+					{% endif %}
+
+					{% if row.button %}
+						<a href="{{ row.button.url }}" class="c-btn b-rows__button" {% if row.button.target %}target="{{ row.button.target }}"{% endif %}>{{ row.button.title }}</a>
+					{% endif %}
+					{% if row.links %}
+						<div class="c-links b-rows__links">
+							{% for item in row.links %}
+								{% if item.link %}<a href="{{ item.link.url }}" class="c-link" {% if item.link.target %}target="{{ item.link.target }}" rel="noopener"{% endif %}>{{ item.link.title }}</a>{% endif %}
+							{% endfor %}
+						</div>
+					{% endif %}
+				</div>
+			</article>
+		{% endfor %}
+	</div>
+</section>

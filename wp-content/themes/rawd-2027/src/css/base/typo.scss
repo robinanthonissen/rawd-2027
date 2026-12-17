@@ -1,202 +1,225 @@
-h1, h2, h3,
-h4, h5, h6,
-.h1, .h2, .h3,
-.h4, .h5, .h6 {
-  font-family: $font-heading;
-  font-weight: $font-weight-heading;
-  line-height: $line-height-base;
-  margin-bottom: 1.6rem;
+// ----------------------------------------
+//  Typography
+// ----------------------------------------
 
-  @include media(lg){
-    margin-bottom: 2.4rem;
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: $font-serif;
+  font-weight: 300;
+  line-height: $line-height-heading;
+  margin: 0;
+  font-optical-sizing: auto;
+}
+
+// Display headings (serif, light)
+.t-display {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: $fs-display;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-page {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: $fs-page;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-legal {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: $fs-legal;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: $fs-h2;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-h2-sm {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: $fs-h2-sm;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-h3 {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: clamp(2.8rem, 2.2rem + 0.8vw, 3.4rem);
+  line-height: 1.1;
+}
+.t-h4 {
+  font-family: $font-serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 2rem + 0.4vw, 2.6rem);
+  line-height: 1.2;
+}
+
+// Italic accent words. In editor fields: *word* = gradient, _word_ = plain italic
+.t-display, .t-page, .t-legal, .t-h2, .t-h2-sm, .t-h3, .t-h4, .t-serif {
+  em {
+    font-style: italic;
   }
-
-  span {
-    font-weight: 400;
+  em.is-grad {
+    @include grad-text;
   }
 }
 
-h1, .h1 {
-  //@include rfs(50);
-  font-size: 3.2rem;
+.u-grad-text {
+  @include grad-text;
+}
+
+// Small caps label above titles
+.t-eyebrow {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $ink-faint;
+
   @include media(md) {
-    font-size: 3.6rem;
+    font-size: 1.3rem;
   }
-  @include media(lg) {
-    font-size: 5.6rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+      color: $ink;
+    }
   }
 }
 
-h2, .h2 {
-  //@include rfs(42);
-  font-size: 3rem;
+// Serif italic numbers (01, 02 …)
+.t-num {
+  font-family: $font-serif;
+  font-style: italic;
+  font-weight: 300;
+  color: $ink-faint;
+}
+
+.t-lead {
+  font-size: 1.6rem;
+  color: $ink-soft;
   @include media(md) {
-    font-size: 3.4rem;
-  }
-  @include media(lg) {
-    font-size: 4.2rem;
-  }
-}
-
-h3, .h3 {
-  //@include rfs(36);
-  font-size: 2.8rem;
-  @include media(lg) {
-    font-size: 3.8rem;
-  }
-}
-
-h4, .h4 {
-  //@include rfs(28);
-  font-size: 2.2rem;
-  @include media(lg) {
-    font-size: 3rem;
-  }
-}
-
-h5, .h5 {
-  //@include rfs(24);
-  font-size: 1.8rem;
-  @include media(lg) {
-    font-size: 2.2rem;
-  }
-}
-
-h6, .h6 {
-  //@include rfs(20);
-  font-size: 1.4rem;
-  @include media(lg) {
     font-size: 1.8rem;
   }
 }
 
+.t-muted {
+  color: $ink-muted;
+}
+.t-faint {
+  color: $ink-faint;
+}
+
 p, body {
-  font-family: $font-normal;
-  font-weight: normal;
-  line-height: $line-height-base;
+  font-family: $font-sans;
+}
+
+p {
+  margin: 0;
 }
 
 strong,
 b,
 .bold {
-  //font-family: var(--font-normal);
-  font-weight: bold;
-}
-
-.underline {
-  text-decoration: underline;
+  font-weight: 500;
 }
 
 a {
-  //color: var(--color-black);
-  //color: inherit;
+  color: $ink;
   text-decoration: none;
+  transition: color .2s ease;
 
   &:hover {
-    text-decoration: underline;
+    color: $link-hover;
   }
 }
 
-ul {
+ul, ol {
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.text-200,
-.text-sm {
-  font-size: 1.2rem;
-  line-height: $line-height-base;
-  @include media(lg) {
-    font-size: 1.2rem;
-  }
-}
+// Long-form text (privacy, cookie policy, regular pages)
+.c-prose {
+  color: $ink-prose;
 
-.text-300,
-.text-md {
-  font-size: 1.4rem;
-  line-height: $line-height-base;
-  @include media(lg) {
-    font-size: 1.4rem;
+  > * + * {
+    margin-top: 1.2rem;
   }
-}
 
-.text-400,
-.text-lg {
-  font-size: 1.6rem;
-  line-height: $line-height-base;
-  @include media(lg) {
-    font-size: 1.6rem;
+  h2 {
+    margin-top: 3.2rem;
+    padding-top: 3.2rem;
+    border-top: 1px solid $line;
+    margin-bottom: 1.4rem;
+    color: $ink;
+    font-size: 2.8rem;
   }
-}
-
-.text-500,
-.text-xl {
-  font-size: 1.8rem;
-  line-height: $line-height-base;
-  @include media(lg) {
-    font-size: 1.8rem;
+  h3 {
+    margin-top: 2.4rem;
+    margin-bottom: 1rem;
+    color: $ink;
+    font-size: 2.2rem;
   }
-}
-
-.text-600,
-.text-xxl {
-  font-size: 2rem;
-  line-height: $line-height-base;
-  @include media(lg) {
-    font-size: 2rem;
+  h2 + *, h3 + * {
+    margin-top: 0;
   }
-}
 
-.content-wrapper {
+  strong, b {
+    color: $ink;
+    font-weight: 500;
+  }
+
+  a {
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: rgba($ink, .35);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $link-hover;
+      text-decoration-color: $link-hover;
+    }
+  }
+
   ul, ol {
-    li {
-      padding: 2px 0 2px 2rem;
-      position: relative;
-    }
+    padding-left: 2rem;
   }
-
-  ul li {
-    &::before{
-      content: '';
-      width: .8rem;
-      height: .8rem;
-      background-color: $primary;
-      position: absolute;
-      top: 12px;
-      left: 0;
-      display: inline-block;
-    }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  li + li {
+    margin-top: .6rem;
+  }
+  li::marker {
+    color: $green;
   }
 
   blockquote {
-    background-color: $secondary-faded;
-    color: $secondary;
-    padding: 1.2rem 1.6rem;
-    margin-bottom: 1.6rem;
-
-    @include media(lg){
-      padding: 1.6rem 2.4rem;
-    }
-
-    p {
-      margin-bottom: 0 !important;
-      font-weight: bold;
-    }
-  }
-
-  .bg-primary, .bg-secondary, .bg-black, .bg-dark{
-    ul li {
-      &::before{
-        background-color: $white;
-      }
-    }
-  }
-  .bg-secondary-faded{
-    ul li {
-      &::before{
-        background-color: $secondary;
-      }
-    }
+    margin: 2.4rem 0;
+    padding-left: 2.4rem;
+    border-left: 1px solid $green;
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    color: $ink;
   }
 }

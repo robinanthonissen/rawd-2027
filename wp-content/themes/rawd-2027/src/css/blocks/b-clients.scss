@@ -1,0 +1,65 @@
+.b-clients {
+  &__inner {
+    border-top: 1px solid $line;
+    padding: 40px 0 44px;
+
+    @include media(lg) {
+      padding: 48px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px 44px;
+    }
+  }
+  &__label {
+    margin-bottom: 20px;
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 1.7rem;
+    color: $ink;
+    white-space: nowrap;
+    @include media(lg) {
+      margin: 0;
+    }
+  }
+  &__logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 20px;
+
+    @include media(md) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    @include media(lg) {
+      display: contents;
+    }
+  }
+  &__logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include media(lg) {
+      height: auto;
+    }
+
+    img {
+      display: block;
+      height: calc(var(--h) * 0.78);
+      width: auto;
+      max-width: 100%;
+      opacity: 0.72;
+      transition: opacity .2s ease;
+
+      @include media(lg) {
+        height: var(--h);
+        max-width: none;
+      }
+    }
+    &:hover img {
+      opacity: 1;
+    }
+  }
+}

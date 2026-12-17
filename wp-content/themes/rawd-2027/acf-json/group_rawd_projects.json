@@ -1,0 +1,176 @@
+{
+    "key": "group_rawd_projects",
+    "title": "Block - Projectenraster",
+    "fields": [
+        {
+            "type": "textarea",
+            "name": "title",
+            "label": "Titel",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_054afcf7e559e",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "items",
+            "label": "Projecten",
+            "sub_fields": [
+                {
+                    "type": "image",
+                    "name": "image",
+                    "label": "Logo of beeld",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_066f530164bad",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "number",
+                    "name": "logo_height",
+                    "label": "Hoogte logo (px)",
+                    "default_value": 64,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_c17c73c49fd4a",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "label",
+                    "label": "Tekst zonder logo",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_745fbfbdeac9d",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "type",
+                    "label": "Type",
+                    "instructions": "Bv. \"Webdesign\".",
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_458f636e527a7",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "title",
+                    "label": "Naam",
+                    "wrapper": {
+                        "width": "70",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_d8dad7ebc2d22",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "text",
+                    "label": "Korte omschrijving",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_03dcc2eb45837",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                },
+                {
+                    "type": "link",
+                    "name": "link",
+                    "label": "Link (optioneel)",
+                    "return_format": "array",
+                    "key": "field_c4316d17566b7",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                }
+            ],
+            "layout": "block",
+            "button_label": "Project toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_066f530164bad",
+            "key": "field_3cda4fdec885d",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/projects"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

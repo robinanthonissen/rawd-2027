@@ -1,0 +1,63 @@
+{#
+/**
+ * Block Name: Pagina-hero
+ */
+#}
+{% set size = fields.size ?: 'page' %}
+{% set has_actions = fields.button or fields.secondary_button or fields.jump_links %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-page-hero b-page-hero--{{ size }}{% if fields.arc %} has-arc{% endif %}">
+	<div class="o-container">
+		<div class="b-page-hero__inner">
+			{% if fields.eyebrow or fields.parent %}
+				<p class="t-eyebrow b-page-hero__eyebrow">
+					{% if fields.parent %}
+						<a href="{{ fields.parent.url }}">{{ fields.parent.title }}</a> <span aria-hidden="true">/</span>
+					{% endif %}
+					{{ fields.eyebrow }}
+				</p>
+			{% endif %}
+
+			{% set title_class = size == 'display' ? 't-display' : (size == 'legal' ? 't-legal' : 't-page') %}
+			<h1 class="{{ title_class }} b-page-hero__title">{{ fields.title|rich }}</h1>
+
+			{% if fields.meta %}
+				<p class="b-page-hero__meta">{{ fields.meta }}</p>
+			{% endif %}
+
+			{% if fields.intro or has_actions %}
+				<div class="b-page-hero__row{% if has_actions %} has-actions{% endif %}">
+					{% if fields.intro %}
+						<p class="t-lead b-page-hero__intro">{{ fields.intro|nl2br }}</p>
+					{% endif %}
+					{% if fields.jump_links %}
+						<nav class="b-page-hero__jump" aria-label="Op deze pagina">
+							{% for item in fields.jump_links %}
+								{% if item.link %}<a href="{{ item.link.url }}">{{ item.link.title }}</a>{% endif %}
+							{% endfor %}
+						</nav>
+					{% endif %}
+					{% if fields.button or fields.secondary_button %}
+						<div class="b-page-hero__actions">
+							{% if fields.secondary_button %}
+								<a href="{{ fields.secondary_button.url }}" class="c-btn c-btn--ghost" {% if fields.secondary_button.target %}target="{{ fields.secondary_button.target }}"{% endif %}>{{ fields.secondary_button.title }}</a>
+							{% endif %}
+							{% if fields.button %}
+								<a href="{{ fields.button.url }}" class="c-btn" {% if fields.button.target %}target="{{ fields.button.target }}"{% endif %}>{{ fields.button.title }}</a>
+							{% endif %}
+						</div>
+					{% endif %}
+				</div>
+			{% endif %}
+		</div>
+
+		{% if fields.arc %}
+			{% include 'partial/arc.twig' with { uid: 'arc-' ~ block.id } %}
+		{% endif %}
+	</div>
+
+	{% if fields.image %}
+		<div class="o-container b-page-hero__media">
+			{{ rawd_img(fields.image, { size: 'img-xxlarge', sizes: '(min-width: 1280px) 1136px, 92vw', eager: true }) }}
+		</div>
+	{% endif %}
+</section>

@@ -2,7 +2,8 @@ import 'nodelist-foreach-polyfill'
 //import Headroom from "headroom.js"
 
 const cHeaderInit = () => {
-    var header = document.querySelector("header")
+    var header = document.querySelector(".l-header")
+    if (!header) return
 
 
     let scrollpos = window.scrollY

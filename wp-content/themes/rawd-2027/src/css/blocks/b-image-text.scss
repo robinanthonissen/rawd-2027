@@ -1,0 +1,44 @@
+.b-image-text {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include media(lg) {
+      flex-direction: row;
+      align-items: center;
+      gap: 56px;
+
+      &.is-reversed .b-image-text__visual {
+        order: 2;
+      }
+    }
+  }
+  &__visual {
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include media(lg) {
+      flex: 1 1 0;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+  &__body {
+    min-width: 0;
+    @include media(lg) {
+      flex: 1 1 0;
+    }
+  }
+  &__text {
+    margin: 28px 0 32px;
+    max-width: 460px;
+  }
+}

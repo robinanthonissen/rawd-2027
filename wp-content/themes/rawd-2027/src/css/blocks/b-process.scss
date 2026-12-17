@@ -1,0 +1,43 @@
+.b-process {
+  &__title {
+    margin-bottom: 40px;
+    @include media(md) {
+      margin-bottom: 64px;
+    }
+  }
+  &__steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 0;
+
+    @include media(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  &__step {
+    border-left: 1px solid $line;
+    padding: 4px 24px 8px;
+    @include media(md) {
+      padding: 4px 28px 8px;
+    }
+  }
+  &__num {
+    display: inline-block;
+    font-family: $font-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(5.2rem, 4.4rem + 1.2vw, 6.4rem);
+    line-height: 1;
+    padding-right: 0.1em;
+  }
+  &__name {
+    margin: 18px 0 8px;
+    font-family: $font-sans;
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}

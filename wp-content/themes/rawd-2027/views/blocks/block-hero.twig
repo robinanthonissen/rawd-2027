@@ -5,7 +5,7 @@
  */
 #}
 <section id="{{ block.anchor ? block.anchor : 'block-hero-' ~ block.id }}" class="b-hero">
-    <div class="row b-hero__image lazy {% if not fields.full_height %}small{% endif %}" data-src="{{ Image(fields.image).src }}"{#{ Image(fields.image).src }}"#} {% if is_preview %}style="background-image: url('{{ Image(fields.image).src }}');"{% endif %}>
+    <div class="row b-hero__image lazy {% if not fields.full_height %}small{% endif %}" data-src="{{ get_image(fields.image).src }}"{#{ Image(fields.image).src }}"#} {% if is_preview %}style="background-image: url('{{ get_image(fields.image).src }}');"{% endif %}>
         <div class="b-hero__filter"></div>
         <div class="b-hero__content">
             <div class="container">

@@ -1,0 +1,122 @@
+.b-rows {
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: $space-row 0;
+    border-top: 1px solid $line;
+    scroll-margin-top: 24px;
+
+    @include media(lg) {
+      flex-direction: row;
+      align-items: center;
+      gap: 56px;
+
+      &.is-reversed .b-rows__media {
+        order: 2;
+      }
+    }
+  }
+
+  &__media {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+
+    @include media(lg) {
+      flex: 1.3 1 0;
+    }
+
+    &.has-side {
+      @include media(md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        .b-rows__img--main {
+          grid-column: span 2;
+        }
+      }
+    }
+  }
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+
+    &--side {
+      display: none;
+      @include media(md) {
+        display: block;
+      }
+    }
+    &--mobile {
+      @include media(md) {
+        display: none;
+      }
+    }
+  }
+  &__media.has-side &__img {
+    @include media(md) {
+      height: clamp(300px, 32vw, 460px);
+    }
+  }
+  &__media.has-mobile &__img--main,
+  &__media.has-mobile &__img--side {
+    display: none;
+    @include media(md) {
+      display: block;
+    }
+  }
+
+  &__body {
+    min-width: 0;
+    @include media(lg) {
+      flex: 1 1 0;
+    }
+  }
+
+  &__kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    @include media(md) {
+      margin-bottom: 22px;
+    }
+  }
+
+  &__text {
+    margin-top: 22px;
+    max-width: 460px;
+  }
+
+  &__chips {
+    margin-top: 28px;
+  }
+
+  &__meta {
+    margin: 28px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 1.4rem;
+    border-top: 1px solid $line;
+
+    dt, dd {
+      margin: 0;
+      padding: 12px 0;
+      border-bottom: 1px solid $line;
+    }
+    dt {
+      color: $ink-faint;
+    }
+  }
+
+  &__button {
+    margin-top: 36px;
+  }
+  &__links {
+    margin-top: 32px;
+  }
+}

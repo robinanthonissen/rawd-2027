@@ -1,0 +1,59 @@
+{
+    "key": "group_rawd_page",
+    "title": "Pagina-instellingen",
+    "fields": [
+        {
+            "type": "textarea",
+            "name": "footer_title",
+            "label": "Titel van het contactblok onderaan",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Laat leeg voor de standaardtitel uit Website-instellingen. Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_674564fe83f3b",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "hide_footer_contact",
+            "label": "Verberg het contactblok onderaan (bv. op de contactpagina)",
+            "default_value": 0,
+            "ui": 1,
+            "key": "field_241eb6c977b79",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

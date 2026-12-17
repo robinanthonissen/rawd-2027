@@ -1,3 +1,8 @@
+// Fonts (self-hosted, no Google Fonts request)
+import '@fontsource-variable/fraunces/opsz.css'
+import '@fontsource-variable/fraunces/opsz-italic.css'
+import '@fontsource-variable/inter'
+
 import './css/app.scss'
 
 /* -----------------------------------------
@@ -13,19 +18,16 @@ import windowHeightInit from './js/utils/window-height'
 // Components
 import cHeaderInit from './js/components/c-header'
 import cMenuInit from './js/components/c-menu'
+import cSwipeInit from './js/components/c-swipe'
 import cPopup from './js/components/c-popup'
 import cTabs from './js/components/c-tabs'
 import cToggleBlock from './js/components/c-toggle-block'
-
-// Pages
-//import this from './js/pages/home'
 
 /* -----------------------------------------
   INIT
 ----------------------------------------- */
 
 const initScripts = {
-
 	init: function () {
 		// Utility
 		browserClasses()
@@ -37,13 +39,10 @@ const initScripts = {
 		// Components
 		cHeaderInit()
 		cMenuInit()
+		cSwipeInit()
 		cPopup()
 		cTabs()
 		cToggleBlock()
-
-		// Pages
-		// this()
-  	}
-
+	}
 }
 initScripts.init()

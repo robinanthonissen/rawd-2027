@@ -20,6 +20,7 @@
 /* ----------------------------------------
   COMPONENTS
 ---------------------------------------- */
+@import "./components/c-logo.scss";
 @import "./components/c-menu.scss";
 @import "./components/c-button.scss";
 @import "./components/c-nav-bar.scss";
@@ -32,6 +33,16 @@
 /* ----------------------------------------
   BLOCKS
 ---------------------------------------- */
+@import "./blocks/b-page-hero.scss";
+@import "./blocks/b-work.scss";
+@import "./blocks/b-services.scss";
+@import "./blocks/b-approach.scss";
+@import "./blocks/b-clients.scss";
+@import "./blocks/b-rows.scss";
+@import "./blocks/b-checklist.scss";
+@import "./blocks/b-features.scss";
+@import "./blocks/b-process.scss";
+@import "./blocks/b-projects.scss";
 @import "./blocks/b-hero.scss";
 @import "./blocks/b-cta.scss";
 @import "./blocks/b-editor.scss";

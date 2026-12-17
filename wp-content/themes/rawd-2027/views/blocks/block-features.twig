@@ -1,0 +1,26 @@
+{#
+/**
+ * Block Name: Kenmerken
+ */
+#}
+{% set style = fields.style ?: 'italic' %}
+{% set line = fields.line is null ? true : fields.line %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-features b-features--{{ style }} o-section{% if line %} o-section--line{% endif %}">
+	<div class="o-container">
+		{% if fields.title %}<h2 class="t-h2 b-features__title">{{ fields.title|rich }}</h2>{% endif %}
+		<div class="b-features__grid">
+			{% for item in fields.items %}
+				<div class="b-features__item">
+					{% if fields.numbered %}<div class="t-num b-features__num">{{ '%02d'|format(loop.index) }}</div>{% endif %}
+					<h3 class="b-features__name">{{ item.title }}</h3>
+					<p class="t-muted">{{ item.text }}</p>
+				</div>
+			{% endfor %}
+		</div>
+		{% if fields.image %}
+			<div class="b-features__image">
+				{{ rawd_img(fields.image, { size: 'img-xxlarge', sizes: '(min-width: 1280px) 1136px, 100vw' }) }}
+			</div>
+		{% endif %}
+	</div>
+</section>

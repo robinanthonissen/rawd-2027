@@ -1,0 +1,58 @@
+{#
+/**
+ * Block Name: Uitgelicht project
+ */
+#}
+{% set layout = fields.layout ?: 'stacked' %}
+{% set has_side = fields.image_side ? true : false %}
+{% set links %}
+	{% if fields.links %}
+		<div class="c-links b-work__links">
+			{% for item in fields.links %}
+				{% if item.link %}
+					<a href="{{ item.link.url }}" class="c-link" {% if item.link.target %}target="{{ item.link.target }}" rel="noopener"{% endif %}>{{ item.link.title }}</a>
+				{% endif %}
+			{% endfor %}
+		</div>
+	{% endif %}
+{% endset %}
+{% set media %}
+	<div class="b-work__media{% if has_side %} has-side{% endif %}{% if fields.image_mobile %} has-mobile{% endif %}">
+		{{ rawd_img(fields.image, { size: 'img-xxlarge', sizes: has_side ? '(min-width: 1280px) 760px, (min-width: 768px) 62vw, 100vw' : '(min-width: 1280px) 1136px, 100vw', class: 'b-work__img b-work__img--main' }) }}
+		{% if has_side %}
+			{{ rawd_img(fields.image_side, { size: 'img-medium', sizes: '(min-width: 768px) 30vw, 50vw', class: 'b-work__img b-work__img--side' }) }}
+		{% endif %}
+		{% if fields.image_mobile %}
+			{{ rawd_img(fields.image_mobile, { size: 'img-large', sizes: '100vw', class: 'b-work__img b-work__img--mobile' }) }}
+		{% endif %}
+	</div>
+{% endset %}
+
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-work b-work--{{ layout }} o-section o-section--line">
+	<div class="o-container">
+		{% if layout == 'stacked' %}
+			{% if fields.heading or fields.label %}
+				<div class="b-work__head">
+					{% if fields.heading %}<h2 class="t-h2">{{ fields.heading|rich }}</h2>{% endif %}
+					{% if fields.label %}<p class="t-eyebrow">{{ fields.label }}</p>{% endif %}
+				</div>
+			{% endif %}
+			{{ media }}
+			<div class="b-work__caption">
+				{% if fields.project_title %}<h3 class="t-h3 b-work__title">{{ fields.project_title|rich }}</h3>{% endif %}
+				{% if fields.text %}<p class="t-muted b-work__text">{{ fields.text }}</p>{% endif %}
+				{{ links }}
+			</div>
+		{% else %}
+			<div class="b-work__split">
+				{{ media }}
+				<div class="b-work__body">
+					{% if fields.eyebrow %}<p class="t-eyebrow b-work__eyebrow">{{ fields.eyebrow }}</p>{% endif %}
+					{% if fields.project_title %}<h2 class="t-h2-sm b-work__title">{{ fields.project_title|rich }}</h2>{% endif %}
+					{% if fields.text %}<p class="t-muted b-work__text">{{ fields.text }}</p>{% endif %}
+					{{ links }}
+				</div>
+			</div>
+		{% endif %}
+	</div>
+</section>

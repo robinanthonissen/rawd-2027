@@ -1,47 +1,31 @@
-<header class="l-header bg-transparent">
-	<div class="container">
-        <div class="row">
-            <a href="{{ site.link }}" class="l-header__logo">
-                <img class="logo lazy" src=data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== data-src="{{ theme.link }}/src/img/brand/logo-white.svg">
-            </a>
-            <div class="row l-header__nav">
-                {% if main.items %}
-                    <nav>
-                        <ul class="d-flex flex-row flex-wrap">
-                            {% for item in main.items %}
-                                <li class="l-header__nav-item {{ item.classes|join(' ') }}">
-                                    {% if item.children %}
-                                        <div class="text-500 bold l-header__nav-link dropdown">
-                                            <a href="{{ item.link }}">{{ item.title }}</a>
-                                            <i class="fas fa-angle-down"></i>
-                                            <div class="l-header__nav-dropdown">
-                                                {% for child in item.children %}
-                                                    <a class="text-400 bold l-header__nav-dropdown-link" href="{{ child.link }}">{{ child.title }}</a>
-                                                {% endfor %}
-                                            </div>
-                                        </div>
-                                    {% else %}
-                                        <a href="{{ item.link }}" class="text-500 bold l-header__nav-link">{{ item.title }}</a>
-                                    {% endif %}
-                                </li>
-                            {% endfor %}
-                        </ul>
-                    </nav>
-                {% endif %}
-            </div>
-            <button class="btn l-header__toggle js-c-menu-button">
-                <div class="menu__icon">
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                </div>
-            </button>
-        </div>
-    </div>
+<a class="c-skip-link" href="#app">Naar de inhoud</a>
+<header class="l-header">
+	<div class="o-container l-header__inner">
+		<a href="{{ site.link }}" class="l-header__logo" aria-label="{{ site.title }} home">
+			{% include 'partial/logo.twig' %}
+		</a>
 
+		{% if main.items %}
+			<nav class="l-header__nav" aria-label="Hoofdmenu">
+				<ul class="l-header__list">
+					{% for item in main.items %}
+						{% set is_cta = 'is-cta' in item.classes %}
+						{% set is_current = '#' not in item.link and (item.current or item.current_item_ancestor or item.current_item_parent) %}
+						<li class="l-header__item {{ item.classes|join(' ') }}">
+							<a href="{{ item.link }}"
+								class="l-header__link{% if is_cta %} is-cta{% endif %}{% if is_current %} is-current{% endif %}"
+								{% if item.target == '_blank' %}target="_blank" rel="noopener"{% endif %}
+								{% if is_current %}aria-current="page"{% endif %}>{{ item.title }}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			</nav>
+		{% endif %}
 
-	{#{% block header %}
-	<nav id="nav-main" class="nav-main" role="navigation">
-	</nav>
-	{% endblock %}#}
+		<button type="button" class="l-header__toggle js-c-menu-button" aria-controls="c-menu" aria-expanded="false">
+			<span class="u-sr-only">Menu openen</span>
+			<span class="l-header__toggle-bar"></span>
+			<span class="l-header__toggle-bar l-header__toggle-bar--short"></span>
+		</button>
+	</div>
 </header>

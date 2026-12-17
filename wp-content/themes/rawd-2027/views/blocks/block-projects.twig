@@ -1,0 +1,29 @@
+{#
+/**
+ * Block Name: Projectenraster
+ */
+#}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-projects o-section o-section--line">
+	<div class="o-container">
+		{% if fields.title %}<h2 class="t-h2 b-projects__title">{{ fields.title|rich }}</h2>{% endif %}
+		<div class="b-projects__grid">
+			{% for item in fields.items %}
+				{% set tag = item.link ? 'a' : 'div' %}
+				<{{ tag }} class="b-projects__item"{% if item.link %} href="{{ item.link.url }}"{% if item.link.target %} target="{{ item.link.target }}" rel="noopener"{% endif %}{% endif %}>
+					<div class="b-projects__visual" style="--h: {{ item.logo_height ?: 64 }}px">
+						{% if item.image %}
+							{{ rawd_img(item.image, { size: 'img-small', sizes: '200px' }) }}
+						{% else %}
+							<span class="b-projects__label">{{ item.label ?: item.title }}</span>
+						{% endif %}
+					</div>
+					<div class="b-projects__meta">
+						{% if item.type %}<span class="c-chip c-chip--caps">{{ item.type }}</span>{% endif %}
+						<h3 class="t-h4">{{ item.title }}</h3>
+					</div>
+					{% if item.text %}<p class="t-faint b-projects__text">{{ item.text }}</p>{% endif %}
+				</{{ tag }}>
+			{% endfor %}
+		</div>
+	</div>
+</section>

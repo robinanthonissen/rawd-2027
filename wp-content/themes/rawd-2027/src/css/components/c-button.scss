@@ -1,50 +1,112 @@
-a:not(.btn){
-	cursor: pointer;
-	transition: all .2s ease;
-	color: $primary;
-	&:hover{
-		text-decoration: none;
-		opacity: .85;
-	}
+// ----------------------------------------
+//  Buttons & links
+// ----------------------------------------
+
+.c-btn {
+  @include grad-border($bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-family: $font-sans;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: $ink;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .3s $ease, color .3s $ease;
+
+  &:hover {
+    color: $bg;
+    background: $grad padding-box, $grad border-box;
+  }
+
+  // on the darker contact background
+  &--deep {
+    @include grad-border($bg-deep);
+  }
+
+  // Filled gradient button
+  &--solid {
+    border: 0;
+    background: $grad;
+    color: $bg;
+    font-weight: 500;
+    min-height: 52px;
+    padding: 16px 30px;
+
+    &:hover {
+      color: $bg;
+      background: $grad;
+      filter: brightness(1.08);
+    }
+  }
+
+  // Plain text button (secondary action)
+  &--ghost {
+    border: 0;
+    background: none;
+    padding: 0;
+    min-height: 44px;
+    color: $ink-muted;
+
+    &:hover {
+      background: none;
+      color: $ink;
+    }
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
 }
 
-.btn{
-	transition: all .3s ease;
-	font-weight: 500;
-	&.btn-primary{
-		--bs-btn-color: var(--bs-white);
-		--bs-btn-hover-color: var(--bs-white);
-	}
-	&.btn-secondary{
-		--bs-btn-color: var(--bs-white);
-		--bs-btn-hover-color: var(--bs-white);
-	}
-	&.btn-light{}
-	&.btn-dark{}
-	&.btn-white{}
-	&.btn-black{}
+// Link with a thin gradient underline
+.c-link {
+  @include grad-underline;
+  font-size: 1.4rem;
+  color: $ink;
+  text-decoration: none;
 
-	&.btn-link{}
+  &:hover {
+    color: $link-hover;
+  }
+}
 
-	&.btn-outline-primary{}
-	&.btn-outline-secondary{}
-	&.btn-outline-light{}
-	&.btn-outline-dark{}
-	&.btn-outline-white{}
-	&.btn-outline-black{}
+.c-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
 
-	&:hover{
-		text-decoration: none;
-	}
-	
-	&.btn-md{
-		--bs-btn-padding-y: .8rem;
-		--bs-btn-padding-x: 2rem;
-		--bs-btn-font-size: 1.6rem;
-	}
-	&.btn-lg{
-		--bs-btn-padding-y: 1.2rem;
-		--bs-btn-padding-x: 3.2rem;
-		--bs-btn-font-size: 1.8rem;
-	}
+// Small outlined tags ("Design op maat", "Webdesign")
+.c-chip {
+  display: inline-block;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: $ink-soft;
+  border: 1px solid $line;
+  border-radius: 999px;
+  padding: 6px 14px;
+
+  &--caps {
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+  }
+}
+.c-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// Bootstrap .btn fallback used by older blocks
+.btn {
+  @extend .c-btn;
 }

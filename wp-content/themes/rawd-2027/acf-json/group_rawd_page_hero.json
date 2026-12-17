@@ -1,0 +1,269 @@
+{
+    "key": "group_rawd_page_hero",
+    "title": "Block - Pagina-hero",
+    "fields": [
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Inhoud",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_720d023f4ff86",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "text",
+            "name": "eyebrow",
+            "label": "Label boven de titel",
+            "instructions": "Bv. \"Studio voor web & print · Loenhout\" of \"Diensten\".",
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_567b0c889f9f7",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "link",
+            "name": "parent",
+            "label": "Bovenliggende pagina (kruimelpad)",
+            "return_format": "array",
+            "instructions": "Optioneel: toont \"Diensten / Webdesign\".",
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_9ab9b08bce009",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "title",
+            "label": "Titel",
+            "rows": 2,
+            "new_lines": "",
+            "required": 1,
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_c23f9de4fc434",
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "intro",
+            "label": "Intro",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_31063db4271e6",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "link",
+            "name": "button",
+            "label": "Knop (omlijnd)",
+            "return_format": "array",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_ca025e7e40c10",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "link",
+            "name": "secondary_button",
+            "label": "Tweede link (tekst)",
+            "return_format": "array",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_ad7e10cc4ea92",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "jump_links",
+            "label": "Ankerlinks (rechts van de intro)",
+            "sub_fields": [
+                {
+                    "type": "link",
+                    "name": "link",
+                    "label": "Link",
+                    "return_format": "array",
+                    "key": "field_b21c32f8f87b0",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                }
+            ],
+            "layout": "table",
+            "button_label": "Ankerlink toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_b21c32f8f87b0",
+            "key": "field_40bf252b20449",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "text",
+            "name": "meta",
+            "label": "Kleine regel onder de titel",
+            "instructions": "Bv. \"Laatst bijgewerkt: 1 januari 2027\".",
+            "key": "field_bb0d8415cbad0",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image",
+            "label": "Grote afbeelding onder de hero",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Mockup op volle breedte (Webdesign / Printing).",
+            "key": "field_28c3fdf46f9dd",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Opmaak",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_3e8272bfe1197",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "select",
+            "name": "size",
+            "label": "Titelgrootte",
+            "choices": {
+                "display": "Groot (homepage)",
+                "page": "Pagina",
+                "legal": "Klein (juridisch)"
+            },
+            "default_value": "page",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0,
+            "key": "field_50f331c7fd2c5",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "arc",
+            "label": "Toon de boog-illustratie onderaan (homepage)",
+            "default_value": 0,
+            "ui": 1,
+            "key": "field_283cc9701bfb7",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/page-hero"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

@@ -1,0 +1,30 @@
+{#
+/**
+ * Block Name: Inbegrepen-lijst
+ */
+#}
+{% set layout = fields.layout ?: 'list' %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-checklist b-checklist--{{ layout }} o-section o-section--line">
+	<div class="o-container b-checklist__inner">
+		<div class="b-checklist__intro">
+			{% if fields.number %}<div class="t-num b-checklist__number">{{ fields.number }}</div>{% endif %}
+			{% if fields.title %}<h2 class="t-h2">{{ fields.title|rich }}</h2>{% endif %}
+			{% if fields.text %}<p class="t-muted b-checklist__text">{{ fields.text|nl2br }}</p>{% endif %}
+			{% if fields.image %}
+				<div class="b-checklist__visual">
+					{{ rawd_img(fields.image, { size: 'img-medium', sizes: '(min-width: 1024px) 420px, 100vw' }) }}
+				</div>
+			{% endif %}
+		</div>
+		{% if fields.items %}
+			<ul class="b-checklist__items">
+				{% for item in fields.items %}
+					<li class="b-checklist__item">
+						<span class="b-checklist__name">{{ item.title }}</span>
+						{% if item.text and layout == 'list' %}<span class="t-muted b-checklist__desc">{{ item.text }}</span>{% endif %}
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	</div>
+</section>

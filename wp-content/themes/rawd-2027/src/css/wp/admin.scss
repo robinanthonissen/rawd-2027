@@ -10,3 +10,37 @@
 .lazy {
     opacity: 1 !important;
 }
+// RAWD 2027 — editor canvas (iframe) looks like the front end:
+// same root size (62.5%) and dark background, so block previews match.
+html:has(> body.block-editor-iframe__body) {
+    font-size: 62.5%;
+}
+body.block-editor-iframe__body {
+    background: #121212;
+    color: #f4f4f0;
+    font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.7;
+
+    .editor-post-title,
+    .wp-block-post-title {
+        color: #f4f4f0;
+        font-family: 'Fraunces Variable', Georgia, serif;
+        font-weight: 300;
+        font-size: 4rem;
+    }
+    .acf-block-preview {
+        a {
+            color: #f4f4f0;
+        }
+        img {
+            max-width: 100%;
+        }
+    }
+    // the ACF edit form stays light and readable
+    .acf-block-fields {
+        color: #1e1e1e;
+        font-size: 13px;
+        background: #fff;
+    }
+}

@@ -1,0 +1,262 @@
+{
+    "key": "group_rawd_services",
+    "title": "Block - Diensten-kaarten",
+    "fields": [
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Inhoud",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_e8b4009dca192",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "title",
+            "label": "Titel",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_098efb7816728",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "cards",
+            "label": "Kaarten",
+            "sub_fields": [
+                {
+                    "type": "image",
+                    "name": "image",
+                    "label": "Afbeelding",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_2e234551ce1da",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "select",
+                    "name": "fit",
+                    "label": "Afbeelding",
+                    "choices": {
+                        "contain": "Volledig tonen (mockup)",
+                        "cover": "Kader vullen (foto)",
+                        "logo": "Logo op een vlak"
+                    },
+                    "default_value": "contain",
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_4b2c1516fc689",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "placeholder",
+                    "label": "Tekst zolang er geen foto is",
+                    "instructions": "Bv. \"Foto: visitekaartjes\".",
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_53b122b42dee5",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "title",
+                    "label": "Titel",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_f13d64a0c111c",
+                    "instructions": "",
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "text",
+                    "label": "Tekst",
+                    "rows": 2,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_8333435664cd3",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "link",
+                    "name": "link",
+                    "label": "Link (maakt de kaart klikbaar)",
+                    "return_format": "array",
+                    "key": "field_48e5f3e09d4b4",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                }
+            ],
+            "layout": "block",
+            "button_label": "Kaart toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_2e234551ce1da",
+            "key": "field_efa3a5bc1edb5",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Opmaak",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_9723a1a7a8f69",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "select",
+            "name": "ratio",
+            "label": "Verhouding afbeelding",
+            "choices": {
+                "4-3": "Liggend 4:3",
+                "4-5": "Staand 4:5"
+            },
+            "default_value": "4-3",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0,
+            "key": "field_4419d3b7874ef",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "swipe",
+            "label": "Op mobiel horizontaal swipen",
+            "default_value": 1,
+            "ui": 1,
+            "key": "field_7d9cbadec9981",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "line",
+            "label": "Lijn boven de sectie",
+            "default_value": 1,
+            "ui": 1,
+            "key": "field_d490f840b1875",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/services"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

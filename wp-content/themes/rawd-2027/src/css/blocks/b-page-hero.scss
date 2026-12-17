@@ -1,0 +1,171 @@
+.b-page-hero {
+  position: relative;
+  padding-top: clamp(64px, 9vw, 128px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+
+  > .o-container {
+    position: relative;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__eyebrow {
+    margin-bottom: 24px;
+    @include media(md) {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__title {
+    max-width: 1060px;
+  }
+
+  &__meta {
+    margin-top: 24px;
+    font-size: 1.4rem;
+    color: $ink-faint;
+  }
+
+  &__row {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+
+    @include media(md) {
+      margin-top: 48px;
+    }
+
+    &.has-actions {
+      @include media(md) {
+        margin-top: 56px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 32px 64px;
+      }
+    }
+  }
+
+  &__intro {
+    max-width: 540px;
+    .has-actions & {
+      max-width: 520px;
+    }
+  }
+
+  &__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-size: 1.4rem;
+    a {
+      color: $ink-muted;
+      &:hover {
+        color: $ink;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+
+    .c-btn {
+      width: 100%;
+      min-height: 52px;
+    }
+
+    @include media(md) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      .c-btn {
+        width: auto;
+        min-height: 50px;
+      }
+      .c-btn--ghost {
+        min-height: 44px;
+      }
+    }
+  }
+
+  &__media {
+    margin-top: clamp(16px, 3vw, 24px);
+    img {
+      display: block;
+      width: 100%;
+      height: clamp(240px, 44vw, 620px);
+      object-fit: contain;
+    }
+  }
+
+  // ---- Homepage (display) ----
+  &--display {
+    padding-top: clamp(64px, 11vw, 160px);
+    padding-bottom: 0;
+
+    .b-page-hero__title {
+      max-width: 1080px;
+    }
+    .b-page-hero__intro {
+      max-width: 460px;
+    }
+  }
+  &--display.has-arc {
+    padding-bottom: 230px;
+    @include media(md) {
+      padding-bottom: 380px;
+    }
+  }
+
+  // ---- Legal (privacy) ----
+  &--legal {
+    padding-bottom: 32px;
+    .b-page-hero__title {
+      max-width: 760px;
+    }
+  }
+}
+
+// Dotted arc decoration
+.c-arc {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: -230px;
+  height: 250px;
+  overflow: hidden;
+  pointer-events: none;
+
+  @include media(md) {
+    bottom: -380px;
+    height: 460px;
+  }
+
+  svg {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 760px;
+    height: 250px;
+    max-width: none;
+    transform: translateX(-50%);
+    display: block;
+
+    @include media(md) {
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 460px;
+      transform: none;
+    }
+  }
+}

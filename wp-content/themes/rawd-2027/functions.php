@@ -22,3 +22,5 @@ include_once 'functions/login.php';				     // LOGIN
 include_once 'functions/gutenberg.php';			     // GUTENBERG
 include_once 'functions/acf.php';					 // ACF OPTIMIZATIONS
 include_once 'functions/timber.php';				 // INITIALIZE TIMBER
+include_once 'functions/rawd.php';				     // RAWD 2027 HELPERS (twig filters, images)
+include_once 'seed/seed.php';				         // RAWD 2027 CONTENT SEED (wp rawd seed)

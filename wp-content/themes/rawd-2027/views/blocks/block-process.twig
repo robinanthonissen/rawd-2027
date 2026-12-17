@@ -1,0 +1,19 @@
+{#
+/**
+ * Block Name: Stappenplan
+ */
+#}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-process o-section o-section--line">
+	<div class="o-container">
+		{% if fields.title %}<h2 class="t-h2 b-process__title">{{ fields.title|rich }}</h2>{% endif %}
+		<ol class="b-process__steps">
+			{% for step in fields.steps %}
+				<li class="b-process__step">
+					<div class="b-process__num u-grad-text" aria-hidden="true">{{ loop.index }}</div>
+					<h3 class="b-process__name"><span class="u-sr-only">Stap {{ loop.index }}: </span>{{ step.title }}</h3>
+					<p class="t-muted">{{ step.text }}</p>
+				</li>
+			{% endfor %}
+		</ol>
+	</div>
+</section>

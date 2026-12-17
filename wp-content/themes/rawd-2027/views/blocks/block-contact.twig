@@ -1,42 +1,49 @@
 {#
 /**
- * Block Name: Contact Block
- *
+ * Block Name: Contact (gegevens + formulier)
  */
 #}
-<section id="{{ block.anchor ? block.anchor : 'block-contact-' ~ block.id }}" class="b-contact">
-    <div class="container">
-        <div class="row">
-            <div class="b-contact__form">
-                <div class="b-contact__form-inner" data-aos="fade-up">
-                    <h3>{{ fields.form_title }}</h3>
-                    <div class="text-500 b-contact__form-form">{{ fields.form }}</div>
-                </div>
-            </div>
-            <div class="b-contact__info">
-                <div class="b-contact__info-inner" data-aos="fade-up">
-                    {% if fields.info_title %}
-                        <h3>{{ fields.info_title }}</h3>
-                    {% endif %}
-                    <div class="text-500 b-contact__info-info">
-                        {% if options.address or options.zip_code or options.city %}
-							<a href="https://www.google.com/maps/search/?api=1&query={{ function('rawurlencode', options.address) }} {{ function('rawurlencode', options.zip_code) }} {{ function('rawurlencode', options.city) }}" target="_blank">{{ options.address }}<br>{{ options.zip_code }} - {{ options.city }}</a>
-						{% endif %}
-						{% if options.phone %}
-							<a href="callto:{{ options.phone }}">{{ options.phone }}</a>
-						{% endif %}
-						{% if options.email %}
-							<a href="mailto:{{ options.email }}">{{ options.email }}</a>
-						{% endif %}
-						{% if options.vat %}
-							<a href="#">{{ options.vat }}</a>
-						{% endif %}
-                    </div>
-                    <div class="b-contact__info-socials">
-                        {% include 'partial/socials.twig' %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+{% set phone_href = options.phone ? options.phone|replace({' ': '', '.': '', '/': ''}) : '' %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-contact">
+	<div class="o-container b-contact__inner">
+		<div class="b-contact__info">
+			{% if options.email %}
+				<div class="b-contact__detail">
+					<div class="b-contact__label">E-mail</div>
+					<a class="b-contact__value c-link" href="mailto:{{ options.email }}">{{ options.email }}</a>
+				</div>
+			{% endif %}
+			{% if options.phone %}
+				<div class="b-contact__detail">
+					<div class="b-contact__label">Telefoon{% if options.contact_person %} — {{ options.contact_person }}{% endif %}</div>
+					<a class="b-contact__value c-link" href="tel:{{ phone_href }}">{{ options.phone }}</a>
+				</div>
+			{% endif %}
+			{% if options.address %}
+				<div class="b-contact__detail">
+					<div class="b-contact__label">Studio</div>
+					<span class="b-contact__value">{{ options.address }}{% if options.city %}, {{ options.city }}{% endif %}</span>
+				</div>
+			{% endif %}
+			<div class="b-contact__visual">
+				{% if fields.image %}
+					{{ rawd_img(fields.image, { size: 'img-large', sizes: '(min-width: 1024px) 480px, 100vw' }) }}
+				{% else %}
+					<span class="c-placeholder">{{ fields.placeholder ?: 'Foto' }}</span>
+				{% endif %}
+			</div>
+		</div>
+
+		<div class="b-contact__form">
+			{% if fields.form_title %}<h2 class="t-h2-sm b-contact__title">{{ fields.form_title|rich }}</h2>{% endif %}
+			{% if fields.form %}
+				{{ function('do_shortcode', fields.form) }}
+			{% elseif is_preview %}
+				<p class="t-faint">Plak hier de Contact Form 7-shortcode.</p>
+			{% endif %}
+			{% if fields.note %}
+				<div class="b-contact__note">{{ fields.note }}</div>
+			{% endif %}
+		</div>
+	</div>
 </section>

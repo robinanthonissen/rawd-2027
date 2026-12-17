@@ -1,104 +1,60 @@
+{#
+	Footer: big contact section (per page title via "Pagina-instellingen",
+	can be hidden per page) + bottom bar with legal menu.
+#}
+{% set page_fields = post ? post.meta('footer_title') : null %}
+{% set hide_contact = post and post.meta('hide_footer_contact') %}
+{% set footer_title = page_fields ?: options.footer_title %}
+{% set phone_href = options.phone ? options.phone|replace({' ': '', '.': '', '/': ''}) : '' %}
+
 <footer class="l-footer">
-<div class="c-footer" id="footer">
-	<div class="c-footer__nav py-30 py-md-50">
-		<div class="container">
-			<div class="row">
-				{#<div class="col-3">
-					<div class="c-footer__logo">
-						<img src=data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== data-src="{{theme.link}}/src/img/logo_parkhappening_wit.png" alt="logo" class="lazy">
-					</div>
-				</div>#}
-				<div class="col-12 col-lg-5" data-aos="fade-up">
-					<h3 class="text-primary-faded">{{ site.title }}</h3>
-					<div class="c-footer__text mt-24 mb-20">
-						{% if options.address or options.zip_code or options.city %}
-							<a href="https://www.google.com/maps/search/?api=1&query={{ function('rawurlencode', options.address) }} {{ function('rawurlencode', options.zip_code) }} {{ function('rawurlencode', options.city) }}" target="_blank">{{ options.address }}<br>{{ options.zip_code }} - {{ options.city }}</a>
-						{% endif %}
-						{% if options.phone %}
-							<a href="callto:{{ options.phone }}">{{ options.phone }}</a>
-						{% endif %}
-						{% if options.email %}
-							<a href="mailto:{{ options.email }}">{{ options.email }}</a>
-						{% endif %}
-						{% if options.vat %}
-							<a href="#">{{ options.vat }}</a>
-						{% endif %}
-					</div>
-					{% include 'partial/socials.twig' %}
-				</div>
-				{% if footer_col_1.items %}
-					<div class="col-6 col-md-4 col-lg-2 mr-lg-0 ml-lg-auto" data-aos="fade-up">
-						<nav>
-							<ul class="c-footer__nav-list my-10 my-lg-30">
-								{% for item in footer_col_1.items %}
-									<li class="c-footer__nav-list-item {{ item.classes|join(' ') }}">
-										<a href="{{ item.link }}" class="c-footer__link text-small">{{ item.title }}</a>
-									</li>
-								{% endfor %}
-							</ul>
-						</nav>
-					</div>
-				{% endif %}
-				{% if footer_col_2.items %}
-					<div class="col-6 col-md-4 col-lg-2 mr-lg-0 ml-lg-auto" data-aos="fade-up">
-						<nav>
-							<ul class="c-footer__nav-list my-10 my-lg-30">
-								{% for item in footer_col_2.items %}
-									<li class="c-footer__nav-list-item {{ item.classes|join(' ') }}">
-										<a href="{{ item.link }}" class="c-footer__link text-small">{{ item.title }}</a>
-									</li>
-								{% endfor %}
-							</ul>
-						</nav>
-					</div>
-				{% endif %}
-				{% if footer_col_3.items %}
-					<div class="col-6 col-md-4 col-lg-2 mr-lg-0 ml-lg-auto" data-aos="fade-up">
-						<nav>
-							<ul class="c-footer__nav-list my-10 my-lg-30">
-								{% for item in footer_col_3.items %}
-									<li class="c-footer__nav-list-item {{ item.classes|join(' ') }}">
-										<a href="{{ item.link }}" class="c-footer__link text-small">{{ item.title }}</a>
-									</li>
-								{% endfor %}
-							</ul>
-						</nav>
-					</div>
-				{% endif %}
-			</div>
-		</div>
-	</div>
+	{% if not hide_contact and not is_404 %}
+		<section id="contact" class="l-footer__contact" aria-labelledby="footer-contact-title">
+			<div class="o-container">
+				<h2 id="footer-contact-title" class="t-legal l-footer__title">{{ (footer_title ?: 'Laten we kennismaken, *bij een koffie*.')|rich }}</h2>
 
-	<div class="c-footer__privacy">
-		<div class="container">
-			<div class="row">
-				<div class="text-300 c-footer__copyright">
-					© {{ 'now' | date('Y') }} 
-					<a href="{{ site.link }}">{{ site.title }}</a>
-				</div>
-				<nav>
-					{% if legal %}
-						{% for item in legal.items %}
-							<a href="{{ item.link }}" class="text-300">{{ item.title }}</a>
-						{% endfor %}
+				<div class="l-footer__details">
+					{% if options.email %}
+						<a class="l-footer__detail" href="mailto:{{ options.email }}">
+							<span class="l-footer__label">E-mail</span>
+							<span class="l-footer__value"><span class="l-footer__underline">{{ options.email }}</span></span>
+							<span class="l-footer__arrow" aria-hidden="true">→</span>
+						</a>
 					{% endif %}
-				</nav>
-				<div class="row c-footer__created">
-					<span>site created by</span>
-					<a href="https://rawd.be/" target="_blank">
-						<img class="created-logo" src="{{ theme.link }}/src/img/rawd/logo-rawd-white.svg">
-					</a>
+					{% if options.phone %}
+						<a class="l-footer__detail" href="tel:{{ phone_href }}">
+							<span class="l-footer__label">Telefoon{% if options.contact_person %} — {{ options.contact_person }}{% endif %}</span>
+							<span class="l-footer__value">{{ options.phone }}</span>
+							<span class="l-footer__arrow" aria-hidden="true">→</span>
+						</a>
+					{% endif %}
+					{% if options.address %}
+						<div class="l-footer__detail">
+							<span class="l-footer__label">Studio</span>
+							<span class="l-footer__value">{{ options.address }}{% if options.city %}, {{ options.city }}{% endif %}</span>
+						</div>
+					{% endif %}
 				</div>
+
+				{% if options.email %}
+					<a href="{{ options.contact_page ?: 'mailto:' ~ options.email }}" class="c-btn c-btn--solid c-btn--block l-footer__mobile-cta">Stuur een bericht</a>
+				{% endif %}
+			</div>
+		</section>
+	{% endif %}
+
+	<div class="l-footer__bar{% if hide_contact or is_404 %} is-solo{% endif %}">
+		<div class="o-container">
+			<div class="l-footer__bar-inner">
+			<span class="l-footer__copy">© {{ 'now'|date('Y') }} {{ site.title }}{% if options.vat %} · BTW {{ options.vat }}{% endif %}</span>
+			{% if legal.items %}
+				<nav class="l-footer__legal" aria-label="Juridisch">
+					{% for item in legal.items %}
+						<a href="{{ item.link }}">{{ item.title }}</a>
+					{% endfor %}
+				</nav>
+			{% endif %}
 			</div>
 		</div>
 	</div>
-</div>
 </footer>
-
-{#<div class="c-footer__copyright">
-	<div class="container">
-		<div class="c-footer__copyright-inner">
-			© {{"now"|date("Y")}} Copyright: <a href="{{site.link}}">{{site.title}}</a> | Created by: <a href="https://rawd.be" target="_blank">RAWD</a>
-		</div>
-	</div>
-</div>#}

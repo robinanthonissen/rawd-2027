@@ -1,0 +1,206 @@
+{
+    "key": "group_rawd_features",
+    "title": "Block - Kenmerken",
+    "fields": [
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Inhoud",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_53c20ea47dd9a",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "title",
+            "label": "Titel",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_286be890a22dc",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "items",
+            "label": "Kenmerken",
+            "sub_fields": [
+                {
+                    "type": "text",
+                    "name": "title",
+                    "label": "Titel",
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_59a0610984cfc",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "text",
+                    "label": "Tekst",
+                    "rows": 3,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_f02e3dc7812ff",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                }
+            ],
+            "layout": "table",
+            "button_label": "Kenmerk toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_59a0610984cfc",
+            "key": "field_8952a7e994102",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image",
+            "label": "Afbeelding onder de kolommen (optioneel)",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "key": "field_130e854335b77",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Opmaak",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_6ad4d8c31f222",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "numbered",
+            "label": "Nummers tonen (01, 02 …)",
+            "default_value": 0,
+            "ui": 1,
+            "key": "field_4845449661851",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "select",
+            "name": "style",
+            "label": "Titelstijl",
+            "choices": {
+                "italic": "Cursief, klein",
+                "regular": "Recht, groter"
+            },
+            "default_value": "italic",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0,
+            "key": "field_8d5aa60f21fce",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "line",
+            "label": "Lijn boven de sectie",
+            "default_value": 1,
+            "ui": 1,
+            "key": "field_7bc5d601843a3",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/features"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

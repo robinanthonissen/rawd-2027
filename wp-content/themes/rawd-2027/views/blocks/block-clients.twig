@@ -1,0 +1,24 @@
+{#
+/**
+ * Block Name: Klantenlogo's — logos come from Website → Klantenlogo's
+ */
+#}
+{% set logos = options.client_logos %}
+{% if logos %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-clients" aria-label="Klanten">
+	<div class="o-container">
+		<div class="b-clients__inner">
+			{% if fields.label %}<p class="b-clients__label">{{ fields.label }}</p>{% endif %}
+			<ul class="b-clients__logos">
+				{% for logo in logos %}
+					<li class="b-clients__logo" style="--h: {{ logo.height ?: 44 }}px">
+						{{ rawd_img(logo.logo, { size: 'img-small', sizes: '200px', alt: logo.name }) }}
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+	</div>
+</section>
+{% elseif is_preview %}
+	<p style="padding:24px;color:#8a8a83">Voeg logo's toe bij Website → Klantenlogo's.</p>
+{% endif %}

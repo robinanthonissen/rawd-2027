@@ -3,11 +3,12 @@
     "title": "Block - Contact",
     "fields": [
         {
-            "key": "field_645bf22b9b5a5",
-            "label": "Content",
-            "name": "",
-            "aria-label": "",
             "type": "tab",
+            "name": "",
+            "label": "Formulier",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_657db6505cc8b",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -16,16 +17,16 @@
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
+            "aria-label": ""
         },
         {
-            "key": "field_63247b58b1f02",
-            "label": "Form Title",
+            "type": "textarea",
             "name": "form_title",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
+            "label": "Titel boven het formulier",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_af12ad5af0715",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -33,38 +34,32 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": "",
-            "maxlength": ""
+            "aria-label": ""
         },
         {
-            "key": "field_63247b72b1f03",
-            "label": "Form",
+            "type": "text",
             "name": "form",
-            "aria-label": "",
+            "label": "Formulier (shortcode)",
+            "instructions": "Contact Form 7-shortcode, bv. [contact-form-7 id=\"…\"]",
+            "key": "field_53538821f0e86",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
             "type": "wysiwyg",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "tabs": "all",
+            "name": "note",
+            "label": "Tekst naast de verzendknop",
+            "tabs": "visual",
             "toolbar": "basic",
-            "media_upload": false,
-            "delay": 0
-        },
-        {
-            "key": "field_63247b8ab1f04",
-            "label": "Info title",
-            "name": "info_title",
-            "aria-label": "",
-            "type": "text",
+            "media_upload": 0,
+            "delay": 0,
+            "key": "field_2643701f97feb",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -73,18 +68,15 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": "",
-            "maxlength": ""
+            "aria-label": ""
         },
         {
-            "key": "field_645bf2369b5a6",
-            "label": "Settings",
-            "name": "",
-            "aria-label": "",
             "type": "tab",
+            "name": "",
+            "label": "Gegevens",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_b83df14f2d3c8",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -93,8 +85,41 @@
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image",
+            "label": "Foto onder de gegevens",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "key": "field_acfb26b50f6e0",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "text",
+            "name": "placeholder",
+            "label": "Tekst zolang er geen foto is",
+            "default_value": "Foto: studio of kaart Loenhout",
+            "key": "field_5a271562e2620",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
         }
     ],
     "location": [
@@ -102,7 +127,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/contact"
+                "value": "acf/contact"
             }
         ]
     ],
@@ -115,5 +140,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683747397
+    "modified": 1797509051
 }

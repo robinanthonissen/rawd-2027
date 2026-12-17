@@ -1,0 +1,139 @@
+.b-work {
+  &__head {
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @include media(md) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+  }
+
+  // Images: desktop wide (2 cols) + phone (1 col)
+  &__media {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+
+    &.has-side {
+      @include media(md) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      }
+    }
+  }
+  &__img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 38vw, 540px);
+    object-fit: contain;
+
+    &--side {
+      display: none;
+      @include media(md) {
+        display: block;
+      }
+    }
+    &--mobile {
+      display: block;
+      width: calc(100% + 16px);
+      max-width: none;
+      margin-left: -8px;
+      height: auto;
+      @include media(md) {
+        display: none;
+      }
+    }
+  }
+  &__media.has-mobile &__img--main {
+    display: none;
+    @include media(md) {
+      display: block;
+    }
+  }
+
+  // Caption row (stacked)
+  &__caption {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    @include media(md) {
+      margin-top: 32px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px 64px;
+    }
+    .b-work__text {
+      font-size: 1.5rem;
+      @include media(md) {
+        font-size: 1.6rem;
+        flex: 0 1 460px;
+      }
+    }
+    .b-work__links {
+      margin-top: 10px;
+      @include media(md) {
+        margin-top: 0;
+      }
+    }
+  }
+  &--stacked .b-work__title {
+    font-size: clamp(2.8rem, 2.4rem + 0.6vw, 3.6rem);
+    letter-spacing: -0.01em;
+  }
+
+  // Split (case study)
+  &__split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 56px;
+    align-items: center;
+
+    .b-work__media {
+      flex: 1.4 1 520px;
+      min-width: 0;
+      &.has-side {
+        @include media(md) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+          .b-work__img--main {
+            grid-column: span 2;
+          }
+        }
+      }
+    }
+    .b-work__img {
+      height: auto;
+      @include media(md) {
+        height: clamp(300px, 32vw, 460px);
+      }
+    }
+    .b-work__media:not(.has-side) .b-work__img {
+      height: auto;
+    }
+  }
+  &__body {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  &__eyebrow {
+    margin-bottom: 20px;
+  }
+  &--split .b-work__title {
+    font-size: clamp(3.4rem, 2.8rem + 1vw, 4.4rem);
+    letter-spacing: -0.01em;
+  }
+  &--split .b-work__text {
+    margin: 24px 0 32px;
+  }
+}

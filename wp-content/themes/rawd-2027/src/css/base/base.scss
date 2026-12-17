@@ -3,15 +3,21 @@ html {
   box-sizing: border-box;
   -ms-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  -webkit-font-feature-settings: "liga" 1;
-  font-feature-settings: "liga" 1;
+  scroll-behavior: smooth;
+  background: $bg;
+  color-scheme: dark;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 body {
-  background: var(--color-charcoal-100);
-  font-family: $font-normal; //var(--font-normal);
+  background: $bg;
+  color: $ink;
+  font-family: $font-sans;
   font-weight: 400;
   font-size: 1.6rem;
-  line-height: 1.4;
+  line-height: $line-height-base;
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -22,4 +28,62 @@ body {
 *:before,
 *:after {
   box-sizing: inherit;
+}
+::selection {
+  background: rgba($green, .35);
+  color: $ink;
+}
+:focus-visible {
+  outline: 2px solid $green;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// Main content wrapper
+.o-container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}
+
+// Sections separated by a hairline
+.o-section {
+  padding-top: $space-section;
+  padding-bottom: $space-section;
+
+  &--line {
+    border-top: 1px solid $line;
+  }
+  &--flush-top {
+    padding-top: 0;
+  }
+}
+
+.screen-reader-text,
+.u-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.c-skip-link {
+  position: absolute;
+  left: 1.6rem;
+  top: -10rem;
+  z-index: 200;
+  padding: 1.2rem 2rem;
+  background: $ink;
+  color: $bg;
+  border-radius: 999px;
+  &:focus {
+    top: 1.6rem;
+  }
 }

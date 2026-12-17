@@ -6,6 +6,6 @@
 
 // Code to display Page goes here...
 $context = Timber::context();
-$timber_post = new Timber\Post();
+$timber_post = Timber::get_post();
 $context['post'] = $timber_post;
 Timber::render( 'pages/page-header.twig', $context );

@@ -1,0 +1,43 @@
+{#
+/**
+ * Block Name: Diensten-kaarten
+ */
+#}
+{% set ratio = fields.ratio ?: '4-3' %}
+{% set swipe = fields.swipe is same as(false) ? false : (fields.swipe is null ? true : fields.swipe) %}
+{% set line = fields.line is null ? true : fields.line %}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-services o-section{% if line %} o-section--line{% endif %}{% if swipe %} is-swipe js-swipe{% endif %}">
+	<div class="o-container">
+		{% if fields.title %}
+			<h2 class="t-h2 b-services__title">{{ fields.title|rich }}</h2>
+		{% endif %}
+
+		<div class="b-services__track js-swipe-track">
+			{% for card in fields.cards %}
+				{% set tag = card.link ? 'a' : 'div' %}
+				<{{ tag }} class="b-services__card"{% if card.link %} href="{{ card.link.url }}"{% if card.link.target %} target="{{ card.link.target }}"{% endif %}{% endif %}>
+					<div class="b-services__visual b-services__visual--{{ ratio }}{% if card.fit %} is-{{ card.fit }}{% endif %}">
+						{% if card.image %}
+							{{ rawd_img(card.image, { size: 'img-medium', sizes: '(min-width: 1280px) 360px, (min-width: 768px) 30vw, 300px' }) }}
+						{% else %}
+							<span class="c-placeholder">{{ card.placeholder ?: 'Afbeelding' }}</span>
+						{% endif %}
+					</div>
+					<div class="b-services__name">
+						<span class="t-num">{{ '%02d'|format(loop.index) }}</span>
+						<h3 class="t-h3">{{ card.title }}</h3>
+					</div>
+					{% if card.text %}<p class="t-muted b-services__text">{{ card.text }}</p>{% endif %}
+				</{{ tag }}>
+			{% endfor %}
+			{% if swipe %}<span class="b-services__end" aria-hidden="true"></span>{% endif %}
+		</div>
+
+		{% if swipe and fields.cards|length > 1 %}
+			<div class="b-services__hint" aria-hidden="true">
+				{% for card in fields.cards %}<span class="b-services__dot js-swipe-dot{% if loop.first %} is-active{% endif %}"></span>{% endfor %}
+				<span class="b-services__swipe">Swipe →</span>
+			</div>
+		{% endif %}
+	</div>
+</section>

@@ -9,7 +9,7 @@
  * @since    Timber 0.1
  */
 $context = Timber::context();
-$timber_post = Timber::query_post();
+$timber_post = Timber::get_post();
 $context['post'] = $timber_post;
 if ( post_password_required( $timber_post->ID ) ) {
 	Timber::render( 'single-password.twig', $context );

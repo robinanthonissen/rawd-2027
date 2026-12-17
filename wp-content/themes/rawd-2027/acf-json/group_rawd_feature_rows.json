@@ -1,0 +1,378 @@
+{
+    "key": "group_rawd_feature_rows",
+    "title": "Block - Beeld + tekst rijen",
+    "fields": [
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Rijen",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_9744d376410fe",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "rows",
+            "label": "Rijen",
+            "sub_fields": [
+                {
+                    "type": "text",
+                    "name": "anchor",
+                    "label": "Anker (id)",
+                    "instructions": "Bv. \"web\" → link naar #web.",
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_c6a8c107ad3ad",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "number",
+                    "label": "Nummer",
+                    "instructions": "Bv. \"01\".",
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_f2c084acd3e41",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "text",
+                    "name": "tag",
+                    "label": "Label",
+                    "instructions": "Bv. \"Webdesign\".",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_8dde823f5759c",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "image",
+                    "name": "image",
+                    "label": "Beeld (groot)",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "35",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_814eb89cc9bc8",
+                    "instructions": "",
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "image",
+                    "name": "image_side",
+                    "label": "Beeld smartphone (optioneel)",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_394053452b458",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "image",
+                    "name": "image_mobile",
+                    "label": "Beeld voor kleine schermen (optioneel)",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "35",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_0405b5f7ef287",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "title",
+                    "label": "Titel",
+                    "rows": 1,
+                    "new_lines": "",
+                    "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+                    "key": "field_85dfdef99e8c0",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "text",
+                    "label": "Tekst",
+                    "rows": 4,
+                    "new_lines": "",
+                    "key": "field_d7d35fab279b8",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "chips",
+                    "label": "Kenmerken (één per regel)",
+                    "rows": 3,
+                    "new_lines": "",
+                    "key": "field_948b8238212f1",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                },
+                {
+                    "type": "repeater",
+                    "name": "meta",
+                    "label": "Projectgegevens",
+                    "sub_fields": [
+                        {
+                            "type": "text",
+                            "name": "label",
+                            "label": "Label",
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "key": "field_0634925ec1065",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "aria-label": ""
+                        },
+                        {
+                            "type": "text",
+                            "name": "value",
+                            "label": "Waarde",
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "key": "field_1642821dcbf5c",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "aria-label": ""
+                        }
+                    ],
+                    "layout": "table",
+                    "button_label": "Gegeven toevoegen",
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "field_0634925ec1065",
+                    "key": "field_1cb27f2ee62e9",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                },
+                {
+                    "type": "link",
+                    "name": "button",
+                    "label": "Knop (omlijnd)",
+                    "return_format": "array",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_cb57a43fe0407",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "repeater",
+                    "name": "links",
+                    "label": "Links (onderlijnd)",
+                    "sub_fields": [
+                        {
+                            "type": "link",
+                            "name": "link",
+                            "label": "Link",
+                            "return_format": "array",
+                            "key": "field_78730dd3c44c9",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "aria-label": ""
+                        }
+                    ],
+                    "layout": "table",
+                    "button_label": "Link toevoegen",
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "field_78730dd3c44c9",
+                    "key": "field_02cb9248962d3",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                }
+            ],
+            "layout": "block",
+            "button_label": "Rij toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_c6a8c107ad3ad",
+            "key": "field_6602f359fe7a3",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Opmaak",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_cd3e19c79cd24",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "true_false",
+            "name": "alternate",
+            "label": "Beeld afwisselend links/rechts",
+            "default_value": 1,
+            "ui": 1,
+            "key": "field_26f8fa5d6dd77",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "select",
+            "name": "title_size",
+            "label": "Titelgrootte",
+            "choices": {
+                "large": "Groot",
+                "medium": "Middel"
+            },
+            "default_value": "large",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0,
+            "key": "field_2aac964015081",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/feature-rows"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

@@ -1,0 +1,29 @@
+{#
+/**
+ * Block Name: Aanpak
+ */
+#}
+<section {% if block.anchor %}id="{{ block.anchor }}"{% endif %} class="b-approach o-section o-section--flush-top">
+	<div class="o-container b-approach__inner">
+		<div class="b-approach__visual">
+			{% if fields.image %}
+				{{ rawd_img(fields.image, { size: 'img-large', sizes: '(min-width: 1024px) 520px, 100vw' }) }}
+			{% else %}
+				<span class="c-placeholder">{{ fields.placeholder ?: 'Foto' }}</span>
+			{% endif %}
+		</div>
+		<div class="b-approach__body">
+			{% if fields.title %}<h2 class="t-h2 b-approach__title">{{ fields.title|rich }}</h2>{% endif %}
+			{% if fields.items %}
+				<div class="b-approach__items">
+					{% for item in fields.items %}
+						<div class="b-approach__item">
+							<div class="b-approach__name u-grad-text">{{ item.title }}</div>
+							<p class="t-muted">{{ item.text }}</p>
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</section>

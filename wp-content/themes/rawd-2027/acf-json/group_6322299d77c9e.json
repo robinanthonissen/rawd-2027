@@ -1,13 +1,14 @@
 {
     "key": "group_6322299d77c9e",
-    "title": "Block - Image Text",
+    "title": "Block - Afbeelding + tekst",
     "fields": [
         {
-            "key": "field_645bf2bc9187b",
-            "label": "Content",
-            "name": "",
-            "aria-label": "",
             "type": "tab",
+            "name": "",
+            "label": "Inhoud",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_7b2a8b23d3d98",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -16,41 +17,34 @@
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
+            "aria-label": ""
         },
         {
-            "key": "field_632229ab9c4d4",
-            "label": "Image",
-            "name": "image",
-            "aria-label": "",
             "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "array",
+            "name": "image",
+            "label": "Afbeelding",
+            "return_format": "id",
             "preview_size": "medium",
             "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": ""
+            "key": "field_74cfef5668a1e",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
         },
         {
-            "key": "field_632229b49c4d5",
-            "label": "Title",
+            "type": "textarea",
             "name": "title",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
+            "label": "Titel",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_dd908efbdc14d",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -58,18 +52,15 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": "",
-            "maxlength": ""
+            "aria-label": ""
         },
         {
-            "key": "field_632229b89c4d6",
-            "label": "Text",
+            "type": "textarea",
             "name": "text",
-            "aria-label": "",
-            "type": "wysiwyg",
+            "label": "Tekst",
+            "rows": 4,
+            "new_lines": "",
+            "key": "field_a25f791f2c479",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -78,18 +69,14 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "tabs": "all",
-            "toolbar": "full",
-            "media_upload": false,
-            "delay": 0
+            "aria-label": ""
         },
         {
-            "key": "field_632229c29c4d7",
-            "label": "Button",
-            "name": "button",
-            "aria-label": "",
             "type": "link",
+            "name": "button",
+            "label": "Link",
+            "return_format": "array",
+            "key": "field_832629fe8221c",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -98,31 +85,32 @@
                 "class": "",
                 "id": ""
             },
-            "return_format": "array"
+            "aria-label": ""
         },
         {
-            "key": "field_645bf2c99187c",
-            "label": "Settings",
-            "name": "",
-            "aria-label": "",
             "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
+            "name": "",
+            "label": "Opmaak",
             "placement": "top",
-            "endpoint": 0
+            "endpoint": 0,
+            "key": "field_2a761dcbd01de",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
         },
         {
-            "key": "field_632229c99c4d8",
-            "label": "Reverse",
+            "type": "true_false",
             "name": "reverse",
-            "aria-label": "",
-            "type": "true_false",
+            "label": "Afbeelding rechts",
+            "default_value": 0,
+            "ui": 1,
+            "key": "field_bf2157e5d9ec1",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -131,18 +119,15 @@
                 "class": "",
                 "id": ""
             },
-            "message": "",
-            "default_value": 0,
-            "ui": true,
-            "ui_on_text": "",
-            "ui_off_text": ""
+            "aria-label": ""
         },
         {
-            "key": "field_645bf7d15897e",
-            "label": "Full Width",
-            "name": "full_width",
-            "aria-label": "",
             "type": "true_false",
+            "name": "line",
+            "label": "Lijn boven de sectie",
+            "default_value": 1,
+            "ui": 1,
+            "key": "field_499061f405cf9",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -151,44 +136,7 @@
                 "class": "",
                 "id": ""
             },
-            "message": "",
-            "default_value": 0,
-            "ui_on_text": "",
-            "ui_off_text": "",
-            "ui": true
-        },
-        {
-            "key": "field_6654eac12a44b",
-            "label": "Background Color",
-            "name": "background_color",
-            "aria-label": "",
-            "type": "select",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "choices": {
-                "bg-primary": "Primary",
-                "bg-secondary": "Secondary",
-                "bg-primary-faded": "Primary Faded",
-                "bg-secondary-faded": "Secondary Faded",
-                "bg-white": "White",
-                "bg-black": "Black",
-                "bg-dark": "Dark",
-                "bg-light": "Light",
-                "bg-transparent": "Transparent"
-            },
-            "default_value": "bg-transparent",
-            "return_format": "value",
-            "multiple": 0,
-            "allow_null": 0,
-            "ui": true,
-            "ajax": 0,
-            "placeholder": ""
+            "aria-label": ""
         }
     ],
     "location": [
@@ -196,7 +144,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/image-text"
+                "value": "acf/image-text"
             }
         ]
     ],
@@ -209,5 +157,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683748834
+    "modified": 1797509051
 }

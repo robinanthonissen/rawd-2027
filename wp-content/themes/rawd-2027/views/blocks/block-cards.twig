@@ -15,7 +15,7 @@
                             {% if card.image %}
                                 <div class="b-cards__card-img">
                                     <picture>
-                                        <img class="lazy" {% if not is_preview %}src=data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== data-{% endif %}src="{{ TimberImage(card.image).src('img-large') }}" alt="{{ card.image.title }}">
+                                        <img class="lazy" {% if not is_preview %}src=data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== data-{% endif %}src="{{ get_image(card.image).src('img-large') }}" alt="{{ card.image.title }}">
                                     </picture>
                                 </div>
                             {% endif %}

@@ -1,40 +1,125 @@
+// ----------------------------------------
+//  Forms (dark, underline inputs) — also styles Contact Form 7
+// ----------------------------------------
+
+.c-field,
+.wpcf7-form > p > label,
+.wpcf7-form .c-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: $ink-faint;
+  margin: 0;
+}
+
 input[type="text"],
 input[type="tel"],
 input[type="email"],
 input[type="number"],
+input[type="url"],
 input[type="password"],
-textarea {
-  height: 5rem;
-  background: white;
-  border: 2px solid var(--color-grey);
-  border-radius: var(--border-radius-small);
-  padding-left: 2rem;
-  padding-right: 2rem;
-  color: var(--color-black);
-  font-size: 1.6rem;
-  font-family: inherit;
-  outline: none;
+input[type="search"],
+textarea,
+select {
   width: 100%;
+  min-height: 50px;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid $line-input;
+  border-radius: 0;
+  color: $ink;
+  font: inherit;
+  font-size: 1.8rem;
+  letter-spacing: normal;
+  outline: none;
   -webkit-appearance: none;
-  transition: border-color .3s ease;
+  appearance: none;
+  transition: border-color .2s ease;
+
   &:focus {
-    border-color: var(--color-black);
+    border-bottom-color: $green;
+  }
+  &::placeholder {
+    color: $ink-faint;
   }
 }
 
 textarea {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-  min-height: 10rem;
+  min-height: 140px;
+  resize: vertical;
 }
 
-abbr.required {
-  color: red;
-  font-size: 1.4rem;
+// Checkbox pills ("Waarover gaat het?")
+.c-pills,
+.wpcf7-checkbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.c-pill,
+.wpcf7-checkbox .wpcf7-list-item {
+  margin: 0;
+  > label {
+    font-size: 1.4rem;
+    letter-spacing: normal;
+    color: $ink-soft;
+    border: 1px solid $line-input;
+    border-radius: 999px;
+    padding: 10px 18px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+
+    &:hover,
+    &:has(input:checked) {
+      border-color: $green;
+      color: $ink;
+    }
+  }
+  input[type="checkbox"] {
+    accent-color: $green;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
 }
 
-label {
-  font-size: 1.4rem;
-  margin-bottom: .5rem;
+.c-legend {
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: $ink-faint;
+  margin-bottom: 14px;
   display: block;
+}
+
+// Contact Form 7 states
+.wpcf7-not-valid-tip {
+  margin-top: 6px;
+  font-size: 1.3rem;
+  letter-spacing: normal;
+  color: #ff8a80;
+}
+.wpcf7 form .wpcf7-response-output {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid $line-input;
+  border-radius: $border-radius;
+  font-size: 1.4rem;
+  color: $ink-soft;
+}
+.wpcf7 form.sent .wpcf7-response-output {
+  border-color: $green;
+}
+.wpcf7 form.invalid .wpcf7-response-output,
+.wpcf7 form.failed .wpcf7-response-output {
+  border-color: #ff8a80;
+}
+.wpcf7-spinner {
+  margin: 0 0 0 12px;
 }

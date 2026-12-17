@@ -1,1 +1,1 @@
-{"mappings":"","sources":["src/index-admin.js"],"sourcesContent":["import './css/app-admin.scss'\n"],"names":[],"version":3,"file":"index-admin.js.map"}
+{"mappings":"","sources":["src/index-admin.js"],"sourcesContent":["import '@fontsource-variable/fraunces/opsz.css'\nimport '@fontsource-variable/fraunces/opsz-italic.css'\nimport '@fontsource-variable/inter'\nimport './css/app-admin.scss'\n"],"names":[],"version":3,"file":"index-admin.js.map"}

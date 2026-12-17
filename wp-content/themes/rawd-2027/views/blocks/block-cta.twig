@@ -6,7 +6,7 @@
 #}
 <section id="{{ block.anchor ? block.anchor : 'block-cta-' ~ block.id }}" class="b-cta">
     
-    <div class="b-cta__inner lazy {{ fields.background_color }}" data-aos="fade-up"  data-src="{{ Image(fields.background_image).src }}"{#{ Image(fields.image).src }}"#} {% if is_preview %}style="background-image: url('{{ Image(fields.background_image).src }}');"{% endif %}>
+    <div class="b-cta__inner lazy {{ fields.background_color }}" data-aos="fade-up"  data-src="{{ get_image(fields.background_image).src }}"{#{ Image(fields.image).src }}"#} {% if is_preview %}style="background-image: url('{{ get_image(fields.background_image).src }}');"{% endif %}>
         <div class="container">
             {% if fields.title %}
                 <h2>{{ fields.title }}</h2>

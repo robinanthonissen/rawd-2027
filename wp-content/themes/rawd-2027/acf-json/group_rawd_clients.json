@@ -1,0 +1,65 @@
+{
+    "key": "group_rawd_clients",
+    "title": "Block - Klantenlogo's",
+    "fields": [
+        {
+            "type": "text",
+            "name": "label",
+            "label": "Tekst",
+            "default_value": "Met vertrouwen gekozen door",
+            "instructions": "De logo's beheer je bij Website → Klantenlogo's.",
+            "key": "field_f2ed8513e5692",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "select",
+            "name": "style",
+            "label": "Stijl",
+            "choices": {
+                "strip": "Strook (logo's op één rij)",
+                "cards": "Kaartjes"
+            },
+            "default_value": "strip",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0,
+            "key": "field_00bb4724bd0e3",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/clients"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

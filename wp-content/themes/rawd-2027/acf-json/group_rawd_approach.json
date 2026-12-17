@@ -1,0 +1,147 @@
+{
+    "key": "group_rawd_approach",
+    "title": "Block - Aanpak",
+    "fields": [
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Inhoud",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_cd8db5835f4a2",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image",
+            "label": "Foto (staand 4:5)",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_4ecf902f64aab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "text",
+            "name": "placeholder",
+            "label": "Tekst zolang er geen foto is",
+            "default_value": "Portret Robin of de studio",
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_de77f64032a96",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "title",
+            "label": "Titel",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_d8595ef528908",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "items",
+            "label": "Punten",
+            "sub_fields": [
+                {
+                    "type": "text",
+                    "name": "title",
+                    "label": "Titel",
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_7e00d01c7b4e2",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                },
+                {
+                    "type": "textarea",
+                    "name": "text",
+                    "label": "Tekst",
+                    "rows": 2,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_62c872c1af6dd",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "aria-label": ""
+                }
+            ],
+            "layout": "table",
+            "button_label": "Punt toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_7e00d01c7b4e2",
+            "key": "field_7478569077685",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/approach"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

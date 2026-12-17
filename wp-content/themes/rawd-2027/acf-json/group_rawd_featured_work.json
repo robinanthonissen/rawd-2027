@@ -1,0 +1,239 @@
+{
+    "key": "group_rawd_featured_work",
+    "title": "Block - Uitgelicht project",
+    "fields": [
+        {
+            "type": "tab",
+            "name": "",
+            "label": "Inhoud",
+            "placement": "top",
+            "endpoint": 0,
+            "key": "field_de1677eb26e04",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "select",
+            "name": "layout",
+            "label": "Opmaak",
+            "choices": {
+                "stacked": "Gestapeld (titel, beelden, tekst eronder)",
+                "split": "Naast elkaar (beelden links, tekst rechts)"
+            },
+            "default_value": "stacked",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0,
+            "key": "field_f786ba3c6a6a2",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "heading",
+            "label": "Sectietitel",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Enkel bij \"gestapeld\". Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_4dedd59577348",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "text",
+            "name": "label",
+            "label": "Label rechts van de titel",
+            "instructions": "Bv. \"01 — Rijhal Kraaienhorst\".",
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_5dabdef3a8959",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "text",
+            "name": "eyebrow",
+            "label": "Label boven de projectnaam",
+            "instructions": "Enkel bij \"naast elkaar\", bv. \"Realisatie\".",
+            "key": "field_cf4335419bb90",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image",
+            "label": "Beeld desktop (breed)",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "required": 1,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_ce6d2fb491e99",
+            "instructions": "",
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image_side",
+            "label": "Beeld smartphone (smal, optioneel)",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_821f2536bc78c",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "image",
+            "name": "image_mobile",
+            "label": "Beeld voor kleine schermen (optioneel)",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Bv. desktop + smartphone in één beeld. Vervangt de twee beelden op mobiel.",
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_aab15f62ee380",
+            "required": 0,
+            "conditional_logic": 0,
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "project_title",
+            "label": "Projectnaam",
+            "rows": 1,
+            "new_lines": "",
+            "instructions": "Gebruik *woord* voor een verloop-accent, _woord_ voor gewone cursief, ~ voor een vaste spatie.",
+            "key": "field_1bb1cf2332236",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "textarea",
+            "name": "text",
+            "label": "Omschrijving",
+            "rows": 4,
+            "new_lines": "",
+            "key": "field_c5f43de635c5e",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        },
+        {
+            "type": "repeater",
+            "name": "links",
+            "label": "Links",
+            "sub_fields": [
+                {
+                    "type": "link",
+                    "name": "link",
+                    "label": "Link",
+                    "return_format": "array",
+                    "key": "field_9d794da793e61",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "aria-label": ""
+                }
+            ],
+            "layout": "table",
+            "button_label": "Link toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_9d794da793e61",
+            "key": "field_a9194382a283d",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "aria-label": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/featured-work"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797509051
+}

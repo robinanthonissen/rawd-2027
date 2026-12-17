@@ -5,13 +5,14 @@
 	{% endblock %}
 {% endblock %}
 
-	<body class="{{body_class}}" data-template="base.twig">
+	<body class="{{ body_class }}" data-template="base.twig">
+		{{ function('wp_body_open') }}
 		{% if options.mode == "production" %}
 			{{ options.ga_body }}
 		{% endif %}
 		{% include 'partial/header.twig' %}
 		{% include 'partial/menu.twig' %}
-		<main id="app" class="app">
+		<main id="app" class="app" tabindex="-1">
 			{% block content %}
 				Sorry, no content
 			{% endblock %}
